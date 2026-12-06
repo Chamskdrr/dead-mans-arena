@@ -1,0 +1,46 @@
+plugins {
+    id 'application'
+    id 'jacoco'
+}
+
+repositories { mavenCentral() }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+dependencies {
+    implementation "com.badlogicgames.gdx:gdx:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-backend-lwjgl3:$gdxVersion"
+    implementation "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+
+    testImplementation platform('org.junit:junit-bom:5.11.3')
+    testImplementation 'org.junit.jupiter:junit-jupiter'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+// Lancer le jeu : gradlew run
+application { mainClass = 'fr.deadmansarena.Launcher' }
+run {
+    workingDir = file('assets')
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
+}
+
+// Tests + rapport de couverture : build/reports/jacoco/test/html/index.html
+test {
+    useJUnitPlatform()
+    finalizedBy jacocoTestReport
+}
+jacocoTestReport {
+    reports { html.required = true; xml.required = true }
+    // L'affichage libGDX (lanceur, jeu, écrans) n'est pas testable en unitaire : on mesure la logique du jeu
+    classDirectories.setFrom(sourceSets.main.output.asFileTree.matching {
+        exclude 'fr/deadmansarena/Launcher*', 'fr/deadmansarena/DeadMansArena*', 'fr/deadmansarena/screen/**'
+    })
+}
+
+// Javadoc : build/docs/javadoc/index.html
+javadoc { options.encoding = 'UTF-8' }

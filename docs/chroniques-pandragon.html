@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chroniques de Pandragon</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=Spectral:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Mise en page : un parchemin de lecture en une colonne, chapitres numérotés car l'histoire est chronologique, tableaux pour les races et les pouvoirs */
+:root {
+  --bg: #efe7d8;
+  --paper: #f7f1e5;
+  --ink: #2a2025;
+  --muted: #6c5d61;
+  --rule: #d6c7ad;
+  --accent: #6b1826;
+  --mana: #6a3ea1;
+  --aura: #b8482a;
+  --holy: #a8862e;
+  --forest: #3f6b3a;
+  --display: "IM Fell English SC", "Iowan Old Style", Georgia, serif;
+  --body: "Spectral", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141117; --paper: #1c171e; --ink: #e8ddcb; --muted: #a8999b; --rule: #3a2f37;
+    --accent: #d06a78; --mana: #b08ae0; --aura: #e07a55; --holy: #d9b85c; --forest: #86b77c;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #141117; --paper: #1c171e; --ink: #e8ddcb; --muted: #a8999b; --rule: #3a2f37;
+  --accent: #d06a78; --mana: #b08ae0; --aura: #e07a55; --holy: #d9b85c; --forest: #86b77c;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 40px 64px;
+}
+.page { max-width: 760px; margin: 0 auto; display: grid; gap: 44px; }
+header { display: grid; gap: 10px; border-bottom: 1px solid var(--rule); padding-bottom: 28px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+h1 { font-family: var(--display); font-weight: 400; font-size: clamp(38px, 7vw, 58px); line-height: 1.05; margin: 0; text-wrap: balance; }
+.lede { font-size: 19px; color: var(--muted); margin: 0; max-width: 62ch; }
+section { display: grid; gap: 14px; }
+h2 { font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.15; margin: 0; display: flex; gap: 14px; align-items: baseline; text-wrap: balance; }
+h2 .n { font-family: var(--mono); font-size: 13px; color: var(--accent); letter-spacing: .08em; }
+h3 { font-family: var(--display); font-weight: 400; font-size: 22px; margin: 8px 0 0; }
+p { margin: 0; max-width: 65ch; }
+ul { margin: 0; padding-left: 1.2em; display: grid; gap: 6px; max-width: 65ch; }
+strong { font-weight: 600; }
+.quote { font-style: italic; border-left: 2px solid var(--accent); padding-left: 16px; color: var(--ink); }
+.box { background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 18px 20px; display: grid; gap: 10px; }
+.table-wrap { overflow-x: auto; border: 1px solid var(--rule); border-radius: 4px; background: var(--paper); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+th { font-family: var(--mono); font-weight: 500; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td:first-child { font-weight: 600; white-space: nowrap; }
+.power { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; }
+.dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.mana { background: var(--mana); } .aura { background: var(--aura); } .holy { background: var(--holy); } .forest { background: var(--forest); }
+.aura-swatches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.sw { font-family: var(--mono); font-size: 11px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--rule); color: var(--muted); }
+.open { color: var(--muted); }
+footer { border-top: 1px solid var(--rule); padding-top: 20px; font-size: 14px; color: var(--muted); display: grid; gap: 6px; }
+code { font-family: var(--mono); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <header>
+    <div class="eyebrow">Dead Man's Arena · bible d'univers en bref</div>
+    <h1>Chroniques de Pandragon</h1>
+    <p class="lede">L'essentiel de l'histoire, des peuples et des règles du monde, pour savoir de quoi on parle quand on code un être, une race ou un combat. La version complète est dans <code>docs/resume-du-jeu.md</code>.</p>
+  </header>
+
+  <section>
+    <h2><span class="n">00</span> Le jeu en une phrase</h2>
+    <p>Tu ne choisis pas qui tu es : <strong>tu nais</strong>, avec une race, une origine et des dons tirés au hasard. Capturé par <strong>le Syndicat</strong>, l'organisation criminelle la plus puissante du continent, tu dois survivre dans son <strong>arène</strong> : trois combats au tour par tour, puis le Champion.</p>
+    <p class="quote">« Ici, on ne choisit pas qui l'on est. On naît. »</p>
+  </section>
+
+  <section>
+    <h2><span class="n">01</span> L'histoire du monde</h2>
+    <p>Ces quatre âges sont racontés dans le prologue, sous forme de fresques anciennes.</p>
+    <h3>Le règne des dragons</h3>
+    <p>Autrefois, les dragons dominaient tous les peuples. Les races vivaient à genoux, enchaînées.</p>
+    <h3>Le don de Chronos</h3>
+    <p>L'un des dragons, <strong>Chronos</strong>, offrit à toutes les races un don : le <strong>Mana</strong>. Pourquoi ? Personne ne le sait. Mais le don ne s'éveilla pas chez tout le monde.</p>
+    <h3>La naissance de l'Aura</h3>
+    <p>Ceux que le Mana avait laissés de côté ont cherché une autre force pour ne pas rester à la merci des mages. À force d'entraînement, ils ont découvert l'<strong>Aura</strong>, la puissance qui vient de l'être lui-même. Le don de Chronos a donc, sans le vouloir, poussé les autres à se dépasser.</p>
+    <h3>La libération</h3>
+    <p>Un héros, dont on ne connaît ni le nom ni le visage, libéra les races du joug des dragons. Le royaume de <strong>Draker</strong> se dit l'héritier de ce libérateur.</p>
+    <h3>Aujourd'hui</h3>
+    <p>Les dragons ont disparu, et <strong>nul ne sait pourquoi</strong>. Le héros ne les a pas forcément exterminés : le lien entre la libération et la disparition reste un mystère volontaire. Leur continent, <strong>Pandragon</strong> (« tous les dragons »), porte encore leur nom.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span> Les quatre pouvoirs</h2>
+    <p>Ce sont des <strong>dons de naissance</strong> : à 0 à la naissance, ils sont perdus à vie. Ils ne doivent jamais se confondre, ni dans les règles ni à l'écran.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pouvoir</th><th>D'où il vient</th><th>Ce qu'il fait</th><th>Qui peut l'avoir</th></tr></thead>
+        <tbody>
+          <tr><td><span class="power"><span class="dot mana"></span>Mana</span></td><td>De l'extérieur : le don de Chronos</td><td>Magie offensive. <strong>Ne soigne jamais.</strong> Runes et éclats violets</td><td>Toutes les races</td></tr>
+          <tr><td><span class="power"><span class="dot aura"></span>Aura</span></td><td>De l'être lui-même</td><td>Renforce le corps : lames d'aura, peau endurcie, coups plus puissants. Flammes ou vapeur qui sortent du corps</td><td>Tous, <strong>sauf les elfes</strong> et <strong>ceux qui ont du Mana</strong></td></tr>
+          <tr><td><span class="power"><span class="dot holy"></span>Sacré</span></td><td>Des dieux, qui existent vraiment</td><td>Soin, et renfort des combattants : bouclier de lumière pour le Tank, frappe consacrée pour le DPS. Lumière dorée qui descend sur l'être</td><td>Tous, <strong>sauf les elfes</strong> ; rare, garanti pour l'Église</td></tr>
+          <tr><td><span class="power"><span class="dot forest"></span>Forêt</span></td><td>Du lien des elfes avec la nature</td><td>Soin, et renfort des combattants : peau d'écorce pour le Tank, épines et lianes pour le DPS. Feuilles et sève, en vert</td><td><strong>Les elfes uniquement</strong>, et toujours</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="box">
+      <p><strong>Mana et Aura sont deux forces opposées</strong> : un être qui naît avec du Mana n'a jamais d'Aura. Les deux s'entraînent beaucoup plus lentement que les stats physiques (hors intro).</p>
+      <p><strong>La couleur de l'Aura est propre à chaque être</strong>, tirée à la naissance. Jamais violet, doré ni vert, pour ne pas la confondre avec les autres pouvoirs :</p>
+      <div class="aura-swatches"><span class="sw">rouge braise</span><span class="sw">orange</span><span class="sw">bleu acier</span><span class="sw">blanc argenté</span><span class="sw">noir fumée</span></div>
+      <p>L'onde rouge sang du Champion du Syndicat, c'est son Aura.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span> Les cinq races</h2>
+    <p>Chaque race existe en homme et en femme. Les stats physiques (Force, Vitalité, Agilité, Endurance) sont tirées de 0 à 10, de 4 à 10 pour un <strong>bonus</strong>, de 0 à 6 pour un <strong>malus</strong>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Race</th><th>Bonus</th><th>Malus</th><th>Pouvoirs</th><th>Peuple</th></tr></thead>
+        <tbody>
+          <tr><td>Humain</td><td>Aucun (équilibré)</td><td>—</td><td>Mana 30 %, Aura 30 %, Sacré selon l'origine</td><td>Réparti entre trois royaumes et l'Église ; 5 origines possibles</td></tr>
+          <tr><td>Barbare du Nord</td><td>Vitalité, Force</td><td>—</td><td>Mana 15 %, Aura 45 %, Sacré 8 %</td><td>Les clans de Skarn, colosses peints de bleu</td></tr>
+          <tr><td>Barbare du Sud</td><td>Vitalité, Agilité</td><td>—</td><td>Mana 15 %, Aura 45 %, Sacré 8 %</td><td>Les capitaines de Varkassa, pirates tatoués</td></tr>
+          <tr><td>Elfe</td><td>Agilité, Forêt</td><td>Vitalité</td><td>Mana 60 %, Forêt toujours ; jamais de Sacré ni d'Aura</td><td>La cour de Sylvarenn, isolée dans sa forêt</td></tr>
+          <tr><td>Nain</td><td>Endurance, Force</td><td>—</td><td>Mana 10 %, Aura 40 %, Sacré 5 %</td><td>Les foyers de Durn, sans royaume depuis la conquête</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>L'Aura n'est tirée que si le Mana est resté à 0. Les pourcentages sont des propositions, à régler après les premiers combats.</p>
+    <h3>Les cinq origines humaines</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Origine</th><th>Part</th><th>Avantage</th><th>Inconvénient</th></tr></thead>
+        <tbody>
+          <tr><td>Civil classique</td><td>35 %</td><td>Aucun : l'humain sans chance, voulu</td><td>—</td></tr>
+          <tr><td>Bas-fonds</td><td>25 %</td><td>Agilité en bonus</td><td>Vitalité en malus</td></tr>
+          <tr><td>Mercenaire</td><td>20 %</td><td>Stats physiques jamais sous 2 ; Aura 50 %</td><td>—</td></tr>
+          <tr><td>Noblesse déchue</td><td>10 %</td><td>Mana 60 %, tiré de 4 à 10</td><td>Force en malus</td></tr>
+          <tr><td>Église</td><td>10 %</td><td>Sacré garanti (3 à 8) : un vrai soigneur</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span> Les puissances de Pandragon</h2>
+    <ul>
+      <li><strong>Empire de Veyrath</strong> (nord-ouest) : le sang royal décide de tout. Façade d'ordre, accords secrets avec le Syndicat.</li>
+      <li><strong>Royaume de Draker</strong> (ouest) : héritiers du libérateur, maisons chevaleresques liées par leurs serments.</li>
+      <li><strong>Royaume de Vaelith</strong> (centre-est) : le savoir et la magie font les puissants ; les sans-Mana sont mis à l'écart.</li>
+      <li><strong>L'Église de la Veille</strong> (petite terre centrale) : les dieux existent ; refuges et soigneurs, mais aussi des prélats avides d'influence.</li>
+      <li><strong>Cour de Sylvarenn</strong> (nord-est) : les elfes protègent leur forêt sans pitié pour les intrus.</li>
+      <li><strong>Clans de Skarn</strong> (nord) : un haut chef élu en assemblée, des serments et des ancêtres.</li>
+      <li><strong>Capitaines de Varkassa</strong> (île du sud) : le plus fort devient Premier Capitaine et tient les mers.</li>
+      <li><strong>Foyers de Durn</strong> : les nains ont perdu leurs terres face aux humains ; leurs cités se cachent.</li>
+    </ul>
+    <div class="box">
+      <p><strong>Le Syndicat</strong> capture, achète et exploite des personnes, et possède des arènes. Il règne sur une partie des <strong>Terres d'Iblis</strong>, la grande région sans couronne au centre-sud, où se trouve l'arène de l'intro. Ses couleurs : noir charbon, pourpre et rouge sang ; son emblème : un cercle hérissé traversé par une lame.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span> Les règles qui touchent le code</h2>
+    <ul>
+      <li>Les règles valent pour <strong>tous les êtres</strong> : les ennemis de l'arène sont des esclaves nés avec les mêmes lois que le joueur.</li>
+      <li><strong>Healer</strong> possible seulement avec du Sacré ou de la Forêt (donc toujours pour un elfe). <strong>Mage</strong> possible dès 1 de Mana.</li>
+      <li><strong>Guerrier et DPS physique</strong> toujours possibles ; leurs compétences utilisent le don qu'ils ont (Aura, Sacré ou Forêt), sinon ils n'ont que les attaques de base. Le Mana ne sert qu'au Mage.</li>
+      <li>Les ressources (Mana, Aura, Sacré, Forêt) ne reviennent pas pendant un combat, seulement entre deux combats.</li>
+      <li>Tour par tour : l'Agilité décide de l'ordre ; à égalité, l'ennemi joue en premier.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span> Ce que l'intro prépare pour la suite</h2>
+    <ul>
+      <li><strong>Le maître du Syndicat</strong>, qui t'observe depuis la loge et a « remarqué ton talent ». Sans nom, il reviendra.</li>
+      <li><strong>Le Champion</strong>, vaincu mais vivant, qui finit à genoux.</li>
+      <li><strong>La Forêt interdite</strong>, à l'est des Terres d'Iblis : personne ne la traverse, et personne ne dit pourquoi.</li>
+      <li><strong>Les refuges nains cachés</strong>, absents de la carte du joueur.</li>
+    </ul>
+    <h3>À ne pas inventer</h3>
+    <p class="open">Ces points restent ouverts exprès : le nom du héros de Draker, les motivations de Chronos, la cause de la disparition des dragons, le panthéon de l'Église, les noms des souverains et des capitales, le secret de la Forêt interdite.</p>
+  </section>
+
+  <footer>
+    <p>Sources dans le dépôt : <code>docs/resume-du-jeu.md</code> (bible complète), <code>docs/tasks/plan.md</code> (règles chiffrées), <code>docs/da/</code> (planches de factions et cartes).</p>
+  </footer>
+</div>
+</body>
+</html>

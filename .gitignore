@@ -1,0 +1,13 @@
+.gradle/
+build/
+*/build/
+.idea/
+*.iml
+out/
+bin/
+.vscode/
+# Zips de livraison des cinématiques : simples copies de fichiers déjà dans le dépôt
+docs/cinematiques/**/*.zip
+
+# Métadonnées Windows (téléchargement)
+*Zone.Identifier
